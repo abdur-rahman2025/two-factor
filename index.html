@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paces — Two Factor Verification</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+<style>
+  
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo-row">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABGUlEQVR4nO2ZsXHCQBAAF1JCavDQg8uhCScOnbgJyqEHxjUQEkOkSI/n/5Hm+P/dXDc3q71RIBCRkdmsNfj783ovfebnvJ/t83f4Kp7zcfmdzbmddsk529LhvbGKgFbePliAAhYX0FL+YAEKWFRAa/mDBShgMQEt5g8WoIAwAan8a0jlX8IiAmruP0XN/afIvX/wBBTwsoBWP38TFhC9QDQvCWg9f7AABVQL6CH/3fG2sYDoBaKpEtBL/mABCigW0FP+YAEKKBLQW/5gAQrIFtBj/mABCsgS0Gv+YAEKWEXAu/z3m3iWP2QIaPm/Xw6eQPQC0fwroOfP34QFRC8QzVMBI+QPFqCApIBR8gcLUMBMwEj5gwWIjM4DNp3ZWqwsxyUAAAAASUVORK5CYII=" alt="Paces logo icon" />
+      <span>Paces</span>
+    </div>
+
+    <h1>Request sent Successfully!</h1>
+
+    <p class="subtext">We've emailed you a 6-digit verification code we sent to</p>
+    <p class="masked-contact">******6789</p>
+
+    <label class="field-label" for="otp-1">Enter your 6-digit code <span class="star">*</span></label>
+    <div class="otp-row">
+      <input id="otp-1" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" />
+      <input type="text" inputmode="numeric" maxlength="1" />
+      <input type="text" inputmode="numeric" maxlength="1" />
+      <input type="text" inputmode="numeric" maxlength="1" />
+      <input type="text" inputmode="numeric" maxlength="1" />
+      <input type="text" inputmode="numeric" maxlength="1" />
+    </div>
+
+    <button class="confirm-btn" type="button">Confirm</button>
+
+    <p class="resend-row">Don't have a code? <a href="#">Resend</a> or <a href="#">Call Us</a></p>
+    <p class="signin-row">Return to <a href="#">Sign in</a></p>
+
+    <p class="footer">© 2026 Paces — by <a href="#">Coderthemes</a></p>
+  </div>
+
+  <script>
+    const inputs = document.querySelectorAll('.otp-row input');
+    inputs.forEach((input, idx) => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        if (input.value && idx < inputs.length - 1){
+          inputs[idx + 1].focus();
+        }
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && idx > 0){
+          inputs[idx - 1].focus();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
